@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Unity Mini Project — Scan & Dash Agent — Interactive Lesson + Teacher Unlock</title>
+  <style>
+    :root{--bg:#0b1220;--card:#121b33;--line:#223055;--text:#eaf1ff;--muted:#9bb0d8;--accent:#66d9ff;--ok:#2ee59d;--bad:#ff5a7a;--warn:#ffd166;--r:16px;}
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;}
+    body{margin:0;background:linear-gradient(180deg,#070c16,#0b1220);color:var(--text);}
+    header{max-width:1040px;margin:0 auto;padding:18px 14px;}
+    h1{margin:0 0 6px;font-size:20px;}
+    p{margin:0;color:var(--muted);line-height:1.45;}
+    main{max-width:1040px;margin:0 auto;padding:0 14px 26px;display:grid;gap:12px;}
+    .card{border:1px solid var(--line);border-radius:var(--r);background:rgba(255,255,255,.03);overflow:hidden;}
+    .hd{padding:12px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02);display:flex;align-items:center;justify-content:space-between;gap:12px;}
+    .title{font-weight:900;}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:var(--muted);font-size:12px;white-space:nowrap;}
+    .pill b{color:var(--text);}
+    .bd{padding:12px;}
+    .step{border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.16);padding:12px;}
+    .step h2{margin:0 0 8px;font-size:16px;}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+    .btn{appearance:none;border:1px solid var(--line);background:rgba(102,217,255,.10);color:var(--text);padding:10px 12px;border-radius:12px;font-weight:800;cursor:pointer;}
+    .btn:hover{background:rgba(102,217,255,.14);}
+    .btn.secondary{background:rgba(255,255,255,.05);}
+    .btn.good{background:rgba(46,229,157,.12);}
+    .btn.bad{background:rgba(255,90,122,.12);}
+    .list{margin:10px 0 0;padding:0;display:grid;gap:8px;}
+    .li{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02);}
+    .li input{margin-top:2px;}
+    .li .t{font-weight:900;}
+    .li .s{color:var(--muted);font-size:12px;line-height:1.35;margin-top:2px;}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted);font-size:12px;}
+    textarea{width:100%;min-height:560px;resize:vertical;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.22);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.45;outline:none;tab-size:2;}
+    textarea[readonly]{caret-color:transparent;}
+    .hint{color:var(--muted);font-size:12px;line-height:1.45;}
+    .status{margin-top:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.18);}
+    .status.ok{border-color:rgba(46,229,157,.35);background:rgba(46,229,157,.06);}
+    .status.bad{border-color:rgba(255,90,122,.35);background:rgba(255,90,122,.06);}
+    .status .top{font-weight:900;}
+    .status .msg{margin-top:4px;color:var(--muted);font-size:12px;line-height:1.35;}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    @media (max-width:900px){.grid2{grid-template-columns:1fr;}}
+    input[type="text"],input[type="password"]{width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.22);color:var(--text);outline:none;}
+    .small{font-size:12px;color:var(--muted);}
+    .bar{height:10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);overflow:hidden;}
+    .bar>div{height:100%;width:0%;background:rgba(46,229,157,.65);}
+    .tagRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+    .tag{font-size:12px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:var(--muted);border-radius:999px;padding:6px 10px;}
+    .tag b{color:var(--text);}
+    details{border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.16);padding:10px 12px;margin-top:10px;}
+    details summary{cursor:pointer;font-weight:900;color:var(--text);}
+    .callout{border:1px solid rgba(102,217,255,.28);background:rgba(102,217,255,.06);border-radius:14px;padding:10px 12px;color:var(--muted);font-size:12px;line-height:1.55;}
+    .unlock{border:1px solid var(--line);background:rgba(255,255,255,.02);border-radius:14px;padding:10px;margin-top:10px;}
+    .unlockTop{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;user-select:none;}
+    .unlockTitle{font-weight:900;display:flex;align-items:center;gap:8px;}
+    .lockDot{width:10px;height:10px;border-radius:999px;background:var(--warn);box-shadow:0 0 0 4px rgba(255,209,102,.12);}
+    .unlockBody{margin-top:10px;display:none;}
+    .unlockBody.show{display:block;}
+    .modePill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:var(--muted);font-size:12px;}
+    .modePill b{color:var(--text);}
+    .hr{height:1px;background:var(--line);margin:10px 0;opacity:.8;}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Unity Mini Project — “Scan & Dash Agent”</h1>
+  <p>Keyboard + mouse input, raycasting, and Animator parameter control (SetFloat/SetBool/SetTrigger), plus return types.</p>
+  <div class="tagRow">
+    <div class="tag"><b>Keyboard:</b> WASD • Shift(sprint) • Space(dash) • E(interact)</div>
+    <div class="tag"><b>Mouse:</b> LMB scan • RMB aim-hold</div>
+    <div class="tag"><b>Animator:</b> Speed(float) • IsAiming(bool) • IsSprinting(bool) • Scan(trigger) • Dash(trigger)</div>
+  </div>
+  <div class="callout" style="margin-top:10px;">
+    <b>Must work:</b> WASD move (Rigidbody) • Shift sprint (bool) • RMB aim hold (bool) • LMB scan (raycast + trigger) • Space dash (trigger) • E interact (raycast)
+    <div class="hr"></div>
+    <b>Return types included:</b> <span class="mono">float Speed01()</span> • <span class="mono">bool TryMouseRay(out RaycastHit hit)</span> • <span class="mono">int AddScore(int amt)</span>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <div class="hd"><div class="title">Student Info</div><div class="pill">Progress: <b id="pct">0%</b> • Steps done: <b id="done">0</b>/8</div></div>
+    <div class="bd">
+      <div class="grid2">
+        <div><div class="small">Student Name</div><input id="name" type="text" placeholder="Type your name"></div>
+        <div><div class="small">Date</div><input id="date" type="text" placeholder="e.g., Feb 9, 2026"></div>
+      </div>
+      <div style="margin-top:10px;" class="bar"><div id="bar"></div></div>
+      <div class="hint" style="margin-top:8px;">If the page buttons do nothing, your browser may be blocking local scripts. Try “Open With → Browser” or run via a local server.</div>
+      <div id="jsAlive"></div>
+    </div>
+  </div>
+
+  <div class="card"><div class="hd"><div class="title">Step 1 — Project Setup</div><div class="pill"><b>5 min</b></div></div>
+    <div class="bd"><div class="step">
+      <div class="list">
+        <div class="li"><input class="cb s1" type="checkbox"><div><div class="t">New 3D project</div><div class="s">Name: <span class="mono">ScanDashAgent</span></div></div></div>
+        <div class="li"><input class="cb s1" type="checkbox"><div><div class="t">Save scene</div><div class="s">Scene: <span class="mono">AgentLab</span></div></div></div>
+        <div class="li"><input class="cb s1" type="checkbox"><div><div class="t">Folders</div><div class="s">Scripts, Prefabs, Materials, Animations</div></div></div>
+      </div>
+      <div class="row" style="margin-top:10px;"><button class="btn good" id="mark1">Mark Step 1 Complete</button></div>
+      <div id="st1"></div>
+    </div></div>
+  </div>
+
+  <div class="card"><div class="hd"><div class="title">Step 2 — Agent + Rigidbody</div><div class="pill"><b>10 min</b></div></div>
+    <div class="bd"><div class="step">
+      <div class="list">
+        <div class="li"><input class="cb s2" type="checkbox"><div><div class="t">Ground</div><div class="s">Plane named <span class="mono">Ground</span></div></div></div>
+        <div class="li"><input class="cb s2" type="checkbox"><div><div class="t">Agent</div><div class="s">Capsule named <span class="mono">Agent</span>. Add Rigidbody. Freeze Rot X+Z.</div></div></div>
+        <div class="li"><input class="cb s2" type="checkbox"><div><div class="t">Camera</div><div class="s">Top-down or 3rd-person. You must be able to click targets.</div></div></div>
+      </div>
+      <div class="row" style="margin-top:10px;"><button class="btn good" id="mark2">Mark Step 2 Complete</button></div>
+      <div id="st2"></div>
+    </div></div>
+  </div>
+
+  <div class="card"><div class="hd"><div class="title">Step 3 — Targets for Raycast</div><div class="pill"><b>10 min</b></div></div>
+    <div class="bd"><div class="step">
+      <div class="list">
+        <div class="li"><input class="cb s3" type="checkbox"><div><div class="t">EnemyTarget</div><div class="s">Cube + Collider. Tag: <span class="mono">Enemy</span></div></div></div>
+        <div class="li"><input class="cb s3" type="checkbox"><div><div class="t">DataNode</div><div class="s">Sphere + Collider. Tag: <span class="mono">Interactable</span></div></div></div>
+        <div class="li"><input class="cb s3" type="checkbox"><div><div class="t">Place multiple</div><div class="s">Spread 3–5 targets around the arena.</div></div></div>
+      </div>
+      <div class="row" style="margin-top:10px;"><button class="btn good" id="mark3">Mark Step 3 Complete</button></div>
+      <div id="st3"></div>
+    </div></div>
+  </div>
+
+  <div class="card"><div class="hd"><div class="title">Step 4 — Animator Parameters</div><div class="pill"><b>12 min</b></div></div>
+    <div class="bd"><div class="step">
+      <div class="callout">Create an Animator Controller <span class="mono">AgentAC</span> and add these parameters (spelling matters):</div>
+      <div class="list">
+        <div class="li"><input class="cb s4" type="checkbox"><div><div class="t">Float</div><div class="s"><span class="mono">Speed</span></div></div></div>
+        <div class="li"><input class="cb s4" type="checkbox"><div><div class="t">Bool</div><div class="s"><span class="mono">IsAiming</span>, <span class="mono">IsSprinting</span></div></div></div>
+        <div class="li"><input class="cb s4" type="checkbox"><div><div class="t">Triggers</div><div class="s"><span class="mono">Scan</span>, <span class="mono">Dash</span></div></div></div>
+      </div>
+      <details><summary>Required Animator API calls</summary>
+        <div class="hint" style="margin-top:10px;">
+          <div class="mono">anim.SetFloat("Speed", ...);</div>
+          <div class="mono">anim.SetBool("IsAiming", true/false);</div>
+          <div class="mono">anim.SetBool("IsSprinting", true/false);</div>
+          <div class="mono">anim.SetTrigger("Scan");</div>
+          <div class="mono">anim.SetTrigger("Dash");</div>
+        </div>
+      </details>
+      <div class="row" style="margin-top:10px;"><button class="btn good" id="mark4">Mark Step 4 Complete</button></div>
+      <div id="st4"></div>
+    </div></div>
+  </div>
+
+  <div class="card"><div class="hd"><div class="title">Step 5 — Scripts (Student + Teacher Unlock)</div><div class="pill"><span class="modePill">Mode: <b id="modeLabel">Student</b></span></div></div>
+    <div class="bd"><div class="step">
+      <div class="callout">
+        Create two scripts in Unity:
+        <br>• <span class="mono">ScanDashAgent.cs</span> → attach to Agent
+        <br>• <span class="mono">InteractableNode.cs</span> → attach to DataNode
+      </div>
+
+      <div class="row" style="justify-content:space-between; margin-top:10px;">
+        <div class="row">
+          <button class="btn" id="copyScript">Copy Script in Box</button>
+          <button class="btn secondary" id="selectAll">Select All</button>
+          <button class="btn secondary" id="downloadTxt">Download .txt</button>
+          <button class="btn secondary" id="checkKeywords">Quick Script Check</button>
+        </div>
+        <span class="modePill">Mode: <b id="modeLabel2">Student</b></span>
+      </div>
+
+      <div class="unlock" id="unlockPanel">
+        <div class="unlockTop" id="unlockTop">
+          <div class="unlockTitle"><span class="lockDot" id="lockDot"></span> Teacher Unlock</div>
+          <div class="hint" id="unlockHint">Click to expand</div>
+        </div>
+        <div class="unlockBody" id="unlockBody">
+          <div class="grid2">
+            <div>
+              <div class="small">Teacher Password</div>
+              <input id="pw" type="password" placeholder="Enter password" />
+              <label class="hint" style="display:flex; gap:8px; align-items:center; margin-top:8px;">
+                <input id="showPw" type="checkbox" /> Show password
+              </label>
+            </div>
+            <div>
+              <div class="small">Actions</div>
+              <div class="row">
+                <button class="btn good" id="unlockBtn">Unlock Teacher Mode</button>
+                <button class="btn bad" id="relockBtn" style="display:none;">Re-lock Student Mode</button>
+              </div>
+            </div>
+          </div>
+          <div id="unlockStatus"></div>
+        </div>
+      </div>
+
+      <textarea id="code" readonly spellcheck="false" style="margin-top:10px;"></textarea>
+      <div id="copyStatus"></div>
+
+      <div class="row" style="margin-top:10px;"><button class="btn good" id="mark5">Mark Step 5 Complete</button></div>
+      <div id="st5"></div>
+    </div></div>
+  </div>
+
+  <div class="card"><div class="hd"><div class="title">Step 6 — Inspector Wiring</div><div class="pill"><b>8 min</b></div></div>
+    <div class="bd"><div class="step">
+      <div class="list">
+        <div class="li"><input class="cb s6" type="checkbox"><div><div class="t">Assign Animator</div><div class="s">Animator on Agent or child, assigned in script (or auto-get).</div></div></div>
+        <div class="li"><input class="cb s6" type="checkbox"><div><div class="t">Tags exist</div><div class="s">Create tags: <span class="mono">Enemy</span> and <span class="mono">Interactable</span></div></div></div>
+        <div class="li"><input class="cb s6" type="checkbox"><div><div class="t">Colliders</div><div class="s">Targets have colliders (raycast needs them).</div></div></div>
+      </div>
+      <div class="row" style="margin-top:10px;"><button class="btn good" id="mark6">Mark Step 6 Complete</button></div>
+      <div id="st6"></div>
+    </div></div>
+  </div>
+
+  <div class="card"><div class="hd"><div class="title">Step 7 — Playtest</div><div class="pill"><b>10 min</b></div></div>
+    <div class="bd"><div class="step">
+      <div class="list">
+        <div class="li"><input class="cb s7" type="checkbox"><div><div class="t">WASD movement</div><div class="s">Agent moves using Rigidbody velocity.</div></div></div>
+        <div class="li"><input class="cb s7" type="checkbox"><div><div class="t">Shift sprint bool</div><div class="s"><span class="mono">IsSprinting</span> toggles via SetBool.</div></div></div>
+        <div class="li"><input class="cb s7" type="checkbox"><div><div class="t">RMB aim bool</div><div class="s"><span class="mono">IsAiming</span> toggles via SetBool.</div></div></div>
+        <div class="li"><input class="cb s7" type="checkbox"><div><div class="t">LMB scan trigger</div><div class="s">Raycast hits log to Console; Scan trigger fires.</div></div></div>
+        <div class="li"><input class="cb s7" type="checkbox"><div><div class="t">Space dash trigger</div><div class="s">Dash trigger fires + impulse.</div></div></div>
+        <div class="li"><input class="cb s7" type="checkbox"><div><div class="t">E interact</div><div class="s">DataNode Activate() increments and returns int.</div></div></div>
+      </div>
+      <div class="row" style="margin-top:10px;"><button class="btn good" id="mark7">Mark Step 7 Complete</button></div>
+      <div id="st7"></div>
+    </div></div>
+  </div>
+
+  <div class="card"><div class="hd"><div class="title">Step 8 — Submit</div><div class="pill"><b>Required</b></div></div>
+    <div class="bd"><div class="step">
+      <div class="list"><div class="li"><input class="cb s8" type="checkbox"><div><div class="t">Proof</div><div class="s">Screenshot + 2–4 sentence reflection + one bug you fixed.</div></div></div></div>
+      <div class="grid2" style="margin-top:10px;">
+        <div><div class="small">Reflection</div><textarea id="reflection" style="min-height:140px;"></textarea></div>
+        <div>
+          <div class="small">Submission</div>
+          <div class="row" style="margin-top:8px;">
+            <button class="btn" id="copySubmission">Copy Submission</button>
+            <button class="btn bad" id="resetPage">Reset Page</button>
+          </div>
+          <div id="submitStatus"></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px;"><button class="btn good" id="mark8">Mark Step 8 Complete</button></div>
+      <div id="st8"></div>
+    </div></div>
+  </div>
+</main>
+
+<script>
+  // If you see this status, the page JS is running.
+  document.getElementById("jsAlive").innerHTML =
+    '<div class="status ok"><div class="top">✅ Page scripts loaded</div><div class="msg">Buttons + Teacher Unlock should work.</div></div>';
+
+  const TEACHER_PASSWORD = "RHS2026";
+  const FULL_LINES = ["// ==================================", "// ScanDashAgent.cs (Teacher Solution)", "// ==================================", "using UnityEngine;", "", "public class ScanDashAgent : MonoBehaviour", "{", "    [Header(\"Refs\")]", "    [SerializeField] private Rigidbody rb;", "    [SerializeField] private Animator anim;", "", "    [Header(\"Movement\")]", "    [SerializeField] private float walkSpeed = 5.0f;", "    [SerializeField] private float sprintMult = 1.6f;", "    [SerializeField] private float dashImpulse = 9.0f;", "", "    [Header(\"Raycast\")]", "    [SerializeField] private float scanRange = 60f;", "    [SerializeField] private LayerMask hitMask = ~0;", "", "    [Header(\"Animator Parameter Names (exact)\")]", "    [SerializeField] private string pSpeed = \"Speed\";", "    [SerializeField] private string pAim = \"IsAiming\";", "    [SerializeField] private string pSprint = \"IsSprinting\";", "    [SerializeField] private string tScan = \"Scan\";", "    [SerializeField] private string tDash = \"Dash\";", "", "    // Properties", "    public int Score { get; private set; } = 0;", "    public bool IsAiming { get; private set; } = false;", "", "    private Vector3 moveInput;", "", "    void Awake()", "    {", "        if (rb == null) rb = GetComponent<Rigidbody>();", "        if (anim == null) anim = GetComponentInChildren<Animator>();", "    }", "", "    void Update()", "    {", "        ReadKeyboardInput();", "        ReadMouseInput();", "        UpdateAnimator();", "    }", "", "    void FixedUpdate()", "    {", "        MoveRigidbody();", "    }", "", "    // ----------------------------", "    // INPUT (Keyboard)", "    // ----------------------------", "    void ReadKeyboardInput()", "    {", "        float h = 0f;", "        float v = 0f;", "", "        if (Input.GetKey(KeyCode.A)) h = -1f;", "        if (Input.GetKey(KeyCode.D)) h =  1f;", "        if (Input.GetKey(KeyCode.S)) v = -1f;", "        if (Input.GetKey(KeyCode.W)) v =  1f;", "", "        moveInput = new Vector3(h, 0f, v);", "        if (moveInput.sqrMagnitude > 1f) moveInput.Normalize();", "", "        // Sprint hold (bool)", "        bool sprinting = Input.GetKey(KeyCode.LeftShift);", "        if (anim != null) anim.SetBool(pSprint, sprinting);", "", "        // Dash (trigger)", "        if (Input.GetKeyDown(KeyCode.Space))", "        {", "            Dash();", "        }", "", "        // Interact (raycast)", "        if (Input.GetKeyDown(KeyCode.E))", "        {", "            TryInteract();", "        }", "    }", "", "    // ----------------------------", "    // INPUT (Mouse)", "    // ----------------------------", "    void ReadMouseInput()", "    {", "        if (anim == null) return;", "", "        // Aim hold (RMB)", "        if (Input.GetMouseButton(1))", "        {", "            if (!IsAiming)", "            {", "                IsAiming = true;", "                anim.SetBool(pAim, true);", "            }", "        }", "        if (Input.GetMouseButtonUp(1))", "        {", "            IsAiming = false;", "            anim.SetBool(pAim, false);", "        }", "", "        // Scan on LMB down", "        if (Input.GetMouseButtonDown(0))", "        {", "            Scan();", "        }", "    }", "", "    // ----------------------------", "    // MOVEMENT", "    // ----------------------------", "    void MoveRigidbody()", "    {", "        if (rb == null) return;", "", "        bool sprinting = (anim != null) && anim.GetBool(pSprint);", "        float spd = walkSpeed * (sprinting ? sprintMult : 1f);", "", "        Vector3 desired = moveInput * spd;", "        Vector3 vel = rb.velocity;", "        vel.x = desired.x;", "        vel.z = desired.z;", "        rb.velocity = vel;", "    }", "", "    void Dash()", "    {", "        if (rb == null) return;", "", "        if (anim != null) anim.SetTrigger(tDash);", "", "        Vector3 forward = transform.forward;", "        rb.AddForce(forward * dashImpulse, ForceMode.Impulse);", "    }", "", "    // ----------------------------", "    // ANIMATOR (SetFloat)", "    // ----------------------------", "    void UpdateAnimator()", "    {", "        if (anim == null || rb == null) return;", "        anim.SetFloat(pSpeed, Speed01());", "    }", "", "    // Return type float", "    float Speed01()", "    {", "        if (rb == null) return 0f;", "        Vector3 v = rb.velocity;", "        v.y = 0f;", "        float speed = v.magnitude;", "        float max = walkSpeed * sprintMult;", "        return max <= 0f ? 0f : Mathf.Clamp01(speed / max);", "    }", "", "    // ----------------------------", "    // RAYCAST (Return type bool)", "    // ----------------------------", "    bool TryMouseRay(out RaycastHit hit)", "    {", "        hit = default;", "", "        Camera cam = Camera.main;", "        if (cam == null) return false;", "", "        Ray ray = cam.ScreenPointToRay(Input.mousePosition);", "        return Physics.Raycast(ray, out hit, scanRange, hitMask);", "    }", "", "    void Scan()", "    {", "        if (anim != null) anim.SetTrigger(tScan);", "", "        if (TryMouseRay(out RaycastHit hit))", "        {", "            Debug.Log($\"SCAN HIT: {hit.collider.name} (tag={hit.collider.tag})\");", "", "            if (hit.collider.CompareTag(\"Enemy\"))", "            {", "                Score = AddScore(10);", "                Debug.Log($\"Enemy scanned! Score={Score}\");", "            }", "        }", "        else", "        {", "            Debug.Log(\"SCAN: no hit\");", "        }", "    }", "", "    void TryInteract()", "    {", "        if (!TryMouseRay(out RaycastHit hit)) return;", "", "        if (hit.collider.CompareTag(\"Interactable\"))", "        {", "            InteractableNode node = hit.collider.GetComponent<InteractableNode>();", "            if (node != null)", "            {", "                int val = node.Activate();", "                Score = AddScore(1);", "                Debug.Log($\"Interacted. NodeValue={val} Score={Score}\");", "            }", "        }", "    }", "", "    // Return type int", "    int AddScore(int amt)", "    {", "        Score += amt;", "        return Score;", "    }", "}", "", "// ==================================", "// InteractableNode.cs (Teacher Solution)", "// ==================================", "using UnityEngine;", "", "public class InteractableNode : MonoBehaviour", "{", "    [SerializeField] private int value = 0;", "", "    // Return type int", "    public int Activate()", "    {", "        value++;", "        return value;", "    }", "}"];
+  const STUDENT_LINES = ["// ==================================", "// ScanDashAgent.cs (Student)", "// ==================================", "using UnityEngine;", "", "public class ScanDashAgent : MonoBehaviour", "{", "    [SerializeField] private Rigidbody rb;", "    [SerializeField] private Animator anim;", "", "    [SerializeField] private float walkSpeed = 5.0f;", "    [SerializeField] private float sprintMult = 1.6f;", "    [SerializeField] private float dashImpulse = 9.0f;", "", "    [SerializeField] private float scanRange = 60f;", "    [SerializeField] private LayerMask hitMask = ~0;", "", "    [SerializeField] private string pSpeed = \"Speed\";", "    [SerializeField] private string pAim = \"IsAiming\";", "    [SerializeField] private string pSprint = \"IsSprinting\";", "    [SerializeField] private string tScan = \"Scan\";", "    [SerializeField] private string tDash = \"Dash\";", "", "    // TODO 1: Property Score (get; private set;)", "    // public int Score { get; private set; } = 0;", "", "    // TODO 2: Property IsAiming (get; private set;)", "    // public bool IsAiming { get; private set; } = false;", "", "    private Vector3 moveInput;", "", "    void Awake()", "    {", "        // TODO 3: if rb null => GetComponent<Rigidbody>()", "        // TODO 4: if anim null => GetComponentInChildren<Animator>()", "    }", "", "    void Update()", "    {", "        // TODO 5: Read keyboard input with Input.GetKey(KeyCode.W/A/S/D)", "        // TODO 6: Sprint hold: Input.GetKey(KeyCode.LeftShift) -> anim.SetBool(pSprint, ...)", "        // TODO 7: Dash: Input.GetKeyDown(KeyCode.Space) -> Dash()", "        // TODO 8: Interact: Input.GetKeyDown(KeyCode.E) -> TryInteract()", "", "        // TODO 9: Aim hold: Input.GetMouseButton(1) and Input.GetMouseButtonUp(1)", "        //         -> anim.SetBool(pAim, true/false) and update IsAiming", "", "        // TODO 10: Scan: Input.GetMouseButtonDown(0) -> Scan()", "", "        // TODO 11: Update animator float: anim.SetFloat(pSpeed, Speed01())", "    }", "", "    void FixedUpdate()", "    {", "        // TODO 12: Move Rigidbody using rb.velocity (x,z)", "    }", "", "    void Dash()", "    {", "        // TODO 13: anim.SetTrigger(tDash); then rb.AddForce(transform.forward*dashImpulse, Impulse)", "    }", "", "    // Return type float", "    float Speed01()", "    {", "        // TODO 14: return normalized horizontal speed 0..1", "        return 0f;", "    }", "", "    // Return type bool", "    bool TryMouseRay(out RaycastHit hit)", "    {", "        // TODO 15: camera ray from mouse + Physics.Raycast; return true/false", "        hit = default;", "        return false;", "    }", "", "    void Scan()", "    {", "        // TODO 16: anim.SetTrigger(tScan)", "        // TODO 17: if TryMouseRay hit => log hit name/tag", "        // TODO 18: if tag Enemy => Score = AddScore(10)", "    }", "", "    void TryInteract()", "    {", "        // TODO 19: if TryMouseRay hit Interactable => node.Activate(); Score = AddScore(1)", "    }", "", "    // Return type int", "    int AddScore(int amt)", "    {", "        // TODO 20: Score += amt; return Score;", "        return 0;", "    }", "}", "", "// ==================================", "// InteractableNode.cs (Student)", "// ==================================", "using UnityEngine;", "", "public class InteractableNode : MonoBehaviour", "{", "    [SerializeField] private int value = 0;", "", "    public int Activate()", "    {", "        // TODO 21: value++; return value;", "        return 0;", "    }", "}"];
+
+  const FULL = FULL_LINES.join("\n");
+  const STUDENT = STUDENT_LINES.join("\n");
+
+  const TOTAL_STEPS = 8;
+  const done = Array(TOTAL_STEPS).fill(false);
+  const byId = (id)=>document.getElementById(id);
+
+  function setStatus(elId, ok, title, msg){
+    byId(elId).innerHTML = `<div class="status ${ok ? "ok":"bad"}"><div class="top">${ok ? "✅":"❌"} ${title}</div><div class="msg">${msg}</div></div>`;
+  }
+  function requireAllChecked(sel){
+    const boxes=[...document.querySelectorAll(sel)];
+    return boxes.length>0 && boxes.every(b=>b.checked);
+  }
+  function updateProgress(){
+    const c=done.filter(Boolean).length;
+    const pct=Math.round((c/TOTAL_STEPS)*100);
+    byId("done").textContent=c;
+    byId("pct").textContent=pct+"%";
+    byId("bar").style.width=pct+"%";
+  }
+  updateProgress();
+
+  function hookMark(btnId, idx, sel, msg){
+    byId(btnId).addEventListener("click", ()=>{
+      const ok = sel ? requireAllChecked(sel) : true;
+      done[idx]=ok;
+      setStatus("st"+(idx+1), ok, "Step "+(idx+1), ok?msg:"Check all boxes first.");
+      updateProgress();
+    });
+  }
+  hookMark("mark1",0,".cb.s1","Project ready.");
+  hookMark("mark2",1,".cb.s2","Agent ready.");
+  hookMark("mark3",2,".cb.s3","Targets ready.");
+  hookMark("mark4",3,".cb.s4","Animator ready.");
+  hookMark("mark5",4,null,"Scripts pasted. Compile + wire.");
+  hookMark("mark6",5,".cb.s6","Wired + tagged.");
+  hookMark("mark7",6,".cb.s7","Inputs verified.");
+  hookMark("mark8",7,".cb.s8","Ready to submit.");
+
+  let studentMode = true;
+  const codeBox = byId("code");
+  const modeLabel = byId("modeLabel");
+  const modeLabel2 = byId("modeLabel2");
+  const lockDot = byId("lockDot");
+  const relockBtn = byId("relockBtn");
+
+  function renderCode(){
+    codeBox.value = studentMode ? STUDENT : FULL;
+    modeLabel.textContent = studentMode ? "Student" : "Teacher";
+    modeLabel2.textContent = studentMode ? "Student" : "Teacher";
+    lockDot.style.background = studentMode ? "var(--warn)" : "var(--ok)";
+    relockBtn.style.display = studentMode ? "none" : "inline-block";
+  }
+  renderCode();
+
+  byId("unlockTop").addEventListener("click", ()=>{
+    const open = byId("unlockBody").classList.toggle("show");
+    byId("unlockHint").textContent = open ? "Click to collapse" : "Click to expand";
+  });
+  byId("showPw").addEventListener("change", ()=>{
+    byId("pw").type = byId("showPw").checked ? "text" : "password";
+  });
+
+  function unlockStatus(ok,msg){
+    byId("unlockStatus").innerHTML = `<div class="status ${ok ? "ok":"bad"}"><div class="top">${ok ? "✅":"❌"} ${ok ? "Unlocked":"Denied"}</div><div class="msg">${msg}</div></div>`;
+  }
+
+  byId("unlockBtn").addEventListener("click", ()=>{
+    if ((byId("pw").value||"") !== TEACHER_PASSWORD){ unlockStatus(false,"Incorrect password."); return; }
+    studentMode=false; renderCode(); unlockStatus(true,"Teacher Mode enabled."); byId("pw").value="";
+  });
+  relockBtn.addEventListener("click", ()=>{ studentMode=true; renderCode(); unlockStatus(true,"Re-locked."); });
+
+  function setCopyStatus(ok,title,msg){
+    byId("copyStatus").innerHTML = `<div class="status ${ok ? "ok":"bad"}"><div class="top">${ok ? "✅":"❌"} ${title}</div><div class="msg">${msg}</div></div>`;
+  }
+
+  byId("copyScript").addEventListener("click", async ()=>{
+    try{ await navigator.clipboard.writeText(codeBox.value); setCopyStatus(true,"Copied!","Paste into Unity scripts (replace everything)."); }
+    catch{ codeBox.focus(); codeBox.select(); setCopyStatus(false,"Clipboard blocked","Selected. Press Ctrl+C / Cmd+C."); }
+  });
+  byId("selectAll").addEventListener("click", ()=>{ codeBox.focus(); codeBox.select(); setCopyStatus(true,"Selected","Now copy with Ctrl+C / Cmd+C."); });
+
+  byId("downloadTxt").addEventListener("click", ()=>{
+    const blob = new Blob([codeBox.value], {type:"text/plain;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url; a.download = studentMode ? "ScanDashAgent_StudentScripts.txt" : "ScanDashAgent_TeacherScripts.txt";
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    setCopyStatus(true,"Downloaded","Text file downloaded.");
+  });
+
+  byId("checkKeywords").addEventListener("click", ()=>{
+    const t=codeBox.value;
+    const req=[
+      "GetMouseButtonDown(0)","GetMouseButton(1)","GetMouseButtonUp(1)",
+      "GetKey(KeyCode.LeftShift)","GetKeyDown(KeyCode.Space)","GetKeyDown(KeyCode.E)",
+      "Physics.Raycast","SetFloat(\"Speed\"","SetBool(\"IsAiming\"","SetBool(\"IsSprinting\"",
+      "SetTrigger(\"Scan\"","SetTrigger(\"Dash\"",
+      "float Speed01()","bool TryMouseRay(out RaycastHit hit)","int AddScore"
+    ];
+    const miss=req.filter(k=>!t.includes(k));
+    setCopyStatus(miss.length===0,"Keyword check", miss.length===0 ? (studentMode?"Looks good—finish TODOs.":"All requirements detected.") : ("Missing: "+miss.join(", ")));
+  });
+
+  byId("copySubmission").addEventListener("click", async ()=>{
+    const text =
+`Unity Mini Project — Scan & Dash Agent
+Name: ${byId("name").value||"(no name)"}
+Date: ${byId("date").value||"(no date)"}
+
+Inputs verified:
+- WASD move (Rigidbody)
+- Shift sprint (SetBool)
+- RMB aim hold (SetBool)
+- LMB scan (Raycast + SetTrigger)
+- Space dash (Impulse + SetTrigger)
+- E interact (Raycast)
+
+Reflection:
+${byId("reflection").value||"(no reflection)"}
+
+Steps completed: ${done.filter(Boolean).length}/${TOTAL_STEPS}`;
+    try{ await navigator.clipboard.writeText(text); setStatus("submitStatus",true,"Submission copied","Paste into LMS + attach screenshot/clip."); }
+    catch{ setStatus("submitStatus",false,"Clipboard blocked","Copy manually."); }
+  });
+
+  byId("resetPage").addEventListener("click", ()=>location.reload());
+</script>
+</body>
+</html>
